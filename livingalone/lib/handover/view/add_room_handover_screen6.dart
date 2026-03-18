@@ -299,7 +299,7 @@ class _AddRoomHandoverScreen6State extends ConsumerState<AddRoomHandoverScreen6>
                           padding: EdgeInsets.only(top: 10).w,
                           child: ShowErrorText(errorText: conditionsError!),
                         ),
-                      120.verticalSpace,
+                      20.verticalSpace,
                     ],
                   ),
                 ),

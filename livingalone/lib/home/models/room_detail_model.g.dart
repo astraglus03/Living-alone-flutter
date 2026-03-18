@@ -30,8 +30,6 @@ RoomDetailModel _$RoomDetailModelFromJson(Map<String, dynamic> json) =>
           .toList(),
       isFavorite: json['isFavorite'] as bool? ?? false,
       likes: (json['likes'] as num).toInt(),
-      comments: (json['comments'] as num).toInt(),
-      chatRooms: (json['chatRooms'] as num).toInt(),
       createdAt: DateTime.parse(json['createdAt'] as String),
       additionalImages: (json['additionalImages'] as List<dynamic>)
           .map((e) => e as String)
@@ -69,8 +67,6 @@ Map<String, dynamic> _$RoomDetailModelToJson(RoomDetailModel instance) =>
       'facilities': instance.facilities,
       'conditions': instance.conditions,
       'likes': instance.likes,
-      'comments': instance.comments,
-      'chatRooms': instance.chatRooms,
       'createdAt': instance.createdAt.toIso8601String(),
       'isFavorite': instance.isFavorite,
       'additionalImages': instance.additionalImages,

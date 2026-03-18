@@ -38,6 +38,7 @@ class _AddHandoverBaseScreen1State extends ConsumerState<AddHandoverBaseScreen1>
   String? detailAddressError;
   bool isAddressSearchOpen = false;
   bool showError = false;
+  String selectedAddress = '';
 
   @override
   void initState() {
@@ -68,7 +69,8 @@ class _AddHandoverBaseScreen1State extends ConsumerState<AddHandoverBaseScreen1>
     );
     if (model != null) {
       setState(() {
-        addressController.text = '${model.address} ${model.buildingName}'.trim();
+        selectedAddress = '${model.address} ${model.buildingName}'.trim();
+        addressController.text = '';
         addressError = null;
       });
     }
@@ -78,7 +80,7 @@ class _AddHandoverBaseScreen1State extends ConsumerState<AddHandoverBaseScreen1>
 
   bool _isFormValid() {
     setState(() {
-      addressError = addressController.text.trim().isEmpty ? '주소를 입력해주세요' : null;
+      addressError = selectedAddress.isEmpty ? '주소를 입력해주세요' : null;
       detailAddressError = detailAddressController.text.trim().isEmpty ? '상세주소를 입력해주세요' : null;
     });
     return addressError == null && detailAddressError == null;
@@ -124,7 +126,7 @@ String get _title {
   void _validateAddress() {
     if (!isAddressSearchOpen) {
       setState(() {
-        if (addressController.text.trim().isEmpty) {
+        if (selectedAddress.isEmpty) {
           addressError = '주소를 입력해주세요';
         } else {
           addressError = null;
@@ -149,13 +151,13 @@ String get _title {
     if (_isFormValid()) {
       if (widget.type == PostType.room) {
         ref.read(roomHandoverProvider.notifier).update(
-          address: addressController.text,
+          address: selectedAddress,
           detailAddress: detailAddressController.text,
         );
       }
       else {
         ref.read(ticketHandoverProvider.notifier).update(
-          address: addressController.text,
+          address: selectedAddress,
           detailAddress: detailAddressController.text,
         );
       }
@@ -205,7 +207,6 @@ String get _title {
                         ),
                         10.verticalSpace,
                         Container(
-                          // width: 345.w,
                           height: 56.h,
                           decoration: BoxDecoration(
                             color: GRAY100_COLOR,
@@ -260,6 +261,28 @@ String get _title {
                             padding: EdgeInsets.only(top: 4.h),
                             child: ShowErrorText(errorText: addressError!),
                           ),
+                        if (selectedAddress.isNotEmpty)
+                          Padding(
+                            padding: EdgeInsets.only(top: 8.h),
+                            child: Container(
+                              width: MediaQuery.of(context).size.width,
+                              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                              decoration: BoxDecoration(
+                                color: BLUE100_COLOR,
+                                borderRadius: BorderRadius.circular(8.r),
+                                border: Border.all(
+                                  width: 1.w,
+                                  color: BLUE400_COLOR,
+                                )
+                              ),
+                              child: Text(
+                                selectedAddress,
+                                style: AppTextStyles.body1.copyWith(
+                                  color: GRAY800_COLOR,
+                                ),
+                              ),
+                            ),
+                          ),
                         24.verticalSpace,
                         Row(
                           children: [
@@ -295,7 +318,6 @@ String get _title {
 
   Widget _buildDetailAddressField() {
     return Container(
-      // width: 345.w,
       height: 56.h,
       decoration: BoxDecoration(
         color: GRAY100_COLOR,

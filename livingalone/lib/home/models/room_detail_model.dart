@@ -40,8 +40,8 @@ class RoomDetailModel extends RoomModel {
     super.conditions,                    // 조건 목록 (2인 거주 가능, 여성 전용, 반려동물 가능)
     super.isFavorite,
     required super.likes,                // 찜 횟수
-    required super.comments,             // 전체 댓글 수 (대댓글 포함)
-    required super.chatRooms,            // 활성화된 채팅방 수
+    // required super.comments,             // 전체 댓글 수 (대댓글 포함)
+    // required super.chatRooms,            // 활성화된 채팅방 수
     required super.createdAt,            // 게시물 작성 시간
     required this.additionalImages,
     required this.authorProfileUrl,
@@ -83,8 +83,8 @@ class RoomDetailModel extends RoomModel {
     List<String>? facilities,
     List<String>? conditions,
     int? likes,
-    int? comments,
-    int? chatRooms,
+    // int? comments,
+    // int? chatRooms,
     DateTime? createdAt,
     List<String>? additionalImages,
     String? authorProfileUrl,
@@ -117,8 +117,8 @@ class RoomDetailModel extends RoomModel {
       facilities: facilities ?? this.facilities,
       conditions: conditions ?? this.conditions,
       likes: likes ?? this.likes,
-      comments: comments ?? this.comments,
-      chatRooms: chatRooms ?? this.chatRooms,
+      // comments: comments ?? this.comments,
+      // chatRooms: chatRooms ?? this.chatRooms,
       createdAt: createdAt ?? this.createdAt,
       additionalImages: additionalImages ?? this.additionalImages,
       authorProfileUrl: authorProfileUrl ?? this.authorProfileUrl,

@@ -22,8 +22,8 @@ class RoomModel {
   final List<String>? facilities;         // 시설 목록 (엘리베이터, 주차장, CCTV, 복층, 옥탑)
   final List<String>? conditions;         // 조건 목록 (2인 거주 가능, 여성 전용, 반려동물 가능)
   final int likes;                        // 찜 횟수
-  final int comments;                     // 전체 댓글 수 (대댓글 포함)
-  final int chatRooms;                    // 활성화된 채팅방 수
+  // final int comments;                     // 전체 댓글 수 (대댓글 포함)
+  // final int chatRooms;                    // 활성화된 채팅방 수
   final DateTime createdAt;               // 게시물 작성 시간
   final bool isFavorite;                  // 현재 사용자가 좋아요 했는지 여부
 
@@ -44,8 +44,8 @@ class RoomModel {
     this.conditions,
     required this.maintenance,
     required this.likes,
-    required this.comments,
-    required this.chatRooms,
+    // required this.comments,
+    // required this.chatRooms,
     required this.createdAt,
     this.isFavorite = false,
   });
@@ -72,8 +72,8 @@ class RoomModel {
     List<String>? facilities,
     List<String>? conditions,
     int? likes,
-    int? comments,
-    int? chatRooms,
+    // int? comments,
+    // int? chatRooms,
     DateTime? createdAt,
     bool? isFavorite,
   }) {
@@ -94,8 +94,8 @@ class RoomModel {
       facilities: facilities ?? this.facilities,
       conditions: conditions ?? this.conditions,
       likes: likes ?? this.likes,
-      comments: comments ?? this.comments,
-      chatRooms: chatRooms ?? this.chatRooms,
+      // comments: comments ?? this.comments,
+      // chatRooms: chatRooms ?? this.chatRooms,
       createdAt: createdAt ?? this.createdAt,
       isFavorite: isFavorite ?? this.isFavorite,
     );

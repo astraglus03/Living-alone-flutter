@@ -26,8 +26,8 @@ class EditRoomPostState {
   final List<String>? facilities;
   final List<String>? conditions;
   final int? likes;
-  final int? comments;
-  final int? chatRooms;
+  // final int? comments;
+  // final int? chatRooms;
   final DateTime? createdAt;
   final List<String>? additionalImages;
   final String? authorProfileUrl;
@@ -58,8 +58,8 @@ class EditRoomPostState {
     this.facilities,
     this.conditions,
     this.likes,
-    this.comments,
-    this.chatRooms,
+    // this.comments,
+    // this.chatRooms,
     this.createdAt,
     this.additionalImages,
     this.authorProfileUrl,
@@ -130,8 +130,8 @@ class EditRoomPostState {
       facilities: facilities ?? this.facilities,
       conditions: conditions ?? this.conditions,
       likes: likes ?? this.likes,
-      comments: comments ?? this.comments,
-      chatRooms: chatRooms ?? this.chatRooms,
+      // comments: comments ?? this.comments,
+      // chatRooms: chatRooms ?? this.chatRooms,
       createdAt: createdAt ?? this.createdAt,
       additionalImages: additionalImages ?? this.additionalImages,
       authorProfileUrl: authorProfileUrl ?? this.authorProfileUrl,
@@ -163,8 +163,8 @@ class EditRoomPostState {
       facilities: original.facilities ?? [],
       conditions: original.conditions ?? [],
       likes: original.likes,
-      comments: original.comments,
-      chatRooms: original.chatRooms,
+      // comments: original.comments,
+      // chatRooms: original.chatRooms,
       createdAt: original.createdAt,
       additionalImages: original.additionalImages,
       authorProfileUrl: original.authorProfileUrl,
@@ -235,8 +235,8 @@ class EditRoomPostNotifier extends StateNotifier<EditRoomPostState> {
     facilities: ['주차장', 'CCTV'],
     conditions: ['2인 거주 가능', '여성 전용'],
     likes: 10,
-    comments: 5,
-    chatRooms: 2,
+    // comments: 5,
+    // chatRooms: 2,
     createdAt: DateTime.now(),
     additionalImages: [
       '/Users/astraglus/Library/Developer/CoreSimulator/Devices/82FA348D-F0DB-42BE-BAE7-2C83EE432433/data/Containers/Data/Application/0BBA6B6F-9C55-478E-B409-2B26E2A8C078/tmp/image_picker_1E69B777-3AF0-44E7-9BD5-64F089140B56-1155-000006390BAF464D.jpg',
